@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthContext } from './context/AuthContext';
 import MainLayout from './layouts/MainLayout';
 import LoadingSpinner from './components/LoadingSpinner';
+import ChristmasOverlay from './components/christmas/ChristmasOverlay';
 
 const StreakCelebration = lazy(() => import('./components/StreakCelebration'));
 
@@ -54,6 +55,7 @@ function App() {
 
   return (
     <>
+      <ChristmasOverlay />
       <StreakCelebration />
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>

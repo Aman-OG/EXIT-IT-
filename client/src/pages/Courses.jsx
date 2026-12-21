@@ -8,6 +8,7 @@ import api, { SERVER_URL, API_BASE_URL } from '../api/axios';import {
 } from 'lucide-react';
 import { CourseAccordionSkeleton, MaterialCardSkeleton } from '../components/Skeleton';
 import VideoPanel from '../components/VideoPanel';
+import { FestiveSnowflake } from '../components/christmas/FestiveOrnament';
 
 const YoutubeIcon = ({ size = 16, className = "" }) => (
   <svg 
@@ -333,7 +334,10 @@ const Courses = () => {
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight mb-1">Your Courses</h1>
+          <h1 className="text-3xl font-bold tracking-tight mb-1 flex items-center gap-2">
+            <span>Your Courses</span>
+            <FestiveSnowflake size={18} className="xmas-gold-text opacity-75" />
+          </h1>
           <p className="text-text/70">Select a course to study materials, watch tutorials, or take quizzes.</p>
         </div>
 
@@ -379,7 +383,7 @@ const Courses = () => {
         {user?.role === 'admin' && (
           <button 
             onClick={() => { setCourseForm({ title: '', code: '', description: '' }); setCourseModal({ mode: 'add' }); }}
-            className="flex items-center space-x-2 bg-primary text-primary-foreground px-5 py-3 rounded-xl font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+            className="flex items-center space-x-2 bg-primary text-primary-foreground px-5 py-3 rounded-xl font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 xmas-btn-warm"
           >
             <Plus size={20} />
             <span>Create New Course</span>
@@ -405,7 +409,7 @@ const Courses = () => {
               <div 
                 key={course.id} 
                 ref={el => courseRefs.current[course.id] = el}
-                className={`scroll-mt-4 rounded-2xl overflow-hidden border transition-all duration-300 ${
+                className={`scroll-mt-4 rounded-2xl overflow-hidden border transition-all duration-300 relative xmas-course-card ${
                   isExpanded
                     ? 'border-primary/50 dark:border-primary/50 shadow-xl ring-2 ring-primary/20 -translate-y-0.5'
                     : 'border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700'

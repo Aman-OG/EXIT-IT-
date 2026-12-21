@@ -1,0 +1,507 @@
+/* ═══════════════════════════════════════════════════════════════════
+   EX-IT — Temporary Christmas Theme (2026)
+   PhonoFilm-inspired warm dark charcoal atmosphere: subtle snowfall,
+   delicate fairy string lights, warm white, muted gold, subtle
+   crimson & evergreen accents.
+
+   To remove after the holidays:
+     1. Remove `import './styles/christmas.css';` from client/src/main.jsx
+     2. Remove <ChristmasOverlay /> from client/src/App.jsx
+     3. Delete client/src/styles/christmas.css & client/src/components/christmas/
+     4. Revert the small seasonal imports/classes listed in the final report.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --xmas-warm-white: #fff4d9;
+  --xmas-gold: #d8b464;
+  --xmas-gold-soft: rgba(216, 180, 100, 0.22);
+  --xmas-red: #c94a52;
+  --xmas-red-glow: rgba(201, 74, 82, 0.55);
+  --xmas-green: #388f66;
+  --xmas-green-glow: rgba(56, 143, 102, 0.55);
+  --xmas-warm-glow: rgba(255, 232, 180, 0.65);
+  --xmas-gold-glow: rgba(216, 180, 100, 0.6);
+  --xmas-wire: rgba(100, 116, 139, 0.35);
+}
+
+/* ── Dark Mode Foundation: Subtle shift toward rich PhonoFilm warm charcoal ── */
+html.theme-dark[data-xmas="true"],
+html.theme-dark body.xmas-theme {
+  --background: 13 15 19;       /* #0d0f13 deep warm charcoal */
+  --card: 21 24 30;             /* #15181e elevated charcoal surface */
+  --text: 242 238 230;          /* #f2eee6 warm soft white */
+  --xmas-wire: rgba(226, 222, 214, 0.26);
+}
+
+html.theme-eye[data-xmas="true"],
+html.theme-eye body.xmas-theme {
+  --xmas-wire: rgba(255, 223, 163, 0.24);
+}
+
+html.theme-study[data-xmas="true"],
+html.theme-study body.xmas-theme {
+  --xmas-wire: rgba(120, 100, 60, 0.28);
+}
+
+/* Subtle charcoal harmony for dark navbar & cards */
+html.theme-dark body.xmas-theme .xmas-navbar {
+  background-color: rgba(17, 19, 24, 0.94);
+  border-bottom-color: rgba(216, 180, 100, 0.14) !important;
+}
+
+body.xmas-theme .xmas-navbar {
+  border-bottom-color: rgba(216, 180, 100, 0.28);
+}
+
+/* ── Subtle Ambient Winter Glows (replaces harsh ambient tints on Hero/Auth) ── */
+body.xmas-theme .xmas-glow-primary {
+  background-color: rgba(216, 180, 100, 0.11) !important;
+}
+
+body.xmas-theme .xmas-glow-secondary {
+  background-color: rgba(45, 122, 86, 0.11) !important;
+}
+
+body.xmas-theme .xmas-glow-accent {
+  background-color: rgba(184, 60, 68, 0.08) !important;
+}
+
+html.theme-dark body.xmas-theme .xmas-glow-primary {
+  background-color: rgba(216, 180, 100, 0.09) !important;
+}
+
+html.theme-dark body.xmas-theme .xmas-glow-secondary {
+  background-color: rgba(56, 143, 102, 0.09) !important;
+}
+
+html.theme-dark body.xmas-theme .xmas-glow-accent {
+  background-color: rgba(201, 74, 82, 0.07) !important;
+}
+
+/* ── Subtle Snowfall & Twinkling Stars Overlay ── */
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 41; /* Floats delicately over headers/backgrounds, below modals (z-50) */
+  pointer-events: none;
+}
+
+.xmas-snow-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.55); /* Soft icy slate on light mode */
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xmas-snow-dot.xmas-snow-warm {
+  background-color: rgba(216, 180, 100, 0.5);
+}
+
+html.theme-dark .xmas-snow-dot,
+html.theme-eye .xmas-snow-dot {
+  background-color: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 0 4px rgba(255, 244, 217, 0.45);
+}
+
+html.theme-dark .xmas-snow-dot.xmas-snow-warm,
+html.theme-eye .xmas-snow-dot.xmas-snow-warm {
+  background-color: rgba(255, 232, 180, 0.85);
+  box-shadow: 0 0 6px rgba(216, 180, 100, 0.45);
+}
+
+html.theme-study .xmas-snow-dot {
+  background-color: rgba(139, 115, 76, 0.28);
+}
+
+.xmas-snow-flake {
+  position: absolute;
+  top: -24px;
+  color: rgba(100, 116, 139, 0.35);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: xmas-flake-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+html.theme-dark .xmas-snow-flake,
+html.theme-eye .xmas-snow-flake {
+  color: rgba(255, 248, 232, 0.72);
+  filter: drop-shadow(0 0 3px rgba(255, 244, 217, 0.3));
+}
+
+html.theme-study .xmas-snow-flake {
+  color: rgba(139, 115, 76, 0.24);
+}
+
+.xmas-twinkle-star {
+  position: absolute;
+  color: rgba(201, 158, 66, 0.55);
+  opacity: 0.2;
+  will-change: transform, opacity;
+  animation-name: xmas-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+html.theme-dark .xmas-twinkle-star,
+html.theme-eye .xmas-twinkle-star {
+  color: rgba(255, 238, 196, 0.82);
+  filter: drop-shadow(0 0 4px rgba(216, 180, 100, 0.45));
+}
+
+@keyframes xmas-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--xmas-opacity, 0.55);
+  }
+  88% {
+    opacity: var(--xmas-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--xmas-drift, 18px), 104vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes xmas-flake-fall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--xmas-opacity, 0.28);
+  }
+  88% {
+    opacity: var(--xmas-opacity, 0.28);
+  }
+  100% {
+    transform: translate3d(var(--xmas-drift, 24px), 104vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+}
+
+/* ── Signature Warm Christmas String Lights (PhonoFilm style) ── */
+.xmas-lights {
+  position: relative;
+  width: 100%;
+  height: 34px;
+  overflow-x: clip;
+  overflow-y: visible; /* Allow soft radial bulb halos to glow cleanly without hard clipping */
+  pointer-events: none;
+}
+
+.xmas-lights-header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -29px; /* Places scalloped wire gently across the header bottom edge */
+  z-index: 25;
+}
+
+.xmas-lights-hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  z-index: 15;
+}
+
+.xmas-lights-subtle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 32px;
+  opacity: 0.85;
+  z-index: 15;
+}
+
+.xmas-lights-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  color: var(--xmas-wire);
+}
+
+.xmas-lights-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.xmas-bulb {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  animation-name: xmas-bulb-breathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.xmas-bulb-high {
+  margin-top: 4px;
+}
+
+.xmas-bulb-low {
+  margin-top: 8px;
+}
+
+.xmas-bulb-socket {
+  width: 3.5px;
+  height: 2.5px;
+  border-radius: 1px 1px 0 0;
+  background-color: #2f333b;
+}
+
+html:not(.theme-dark):not(.theme-eye) .xmas-bulb-socket {
+  background-color: #525866;
+}
+
+.xmas-bulb-glass {
+  width: 5px;
+  height: 6.5px;
+  border-radius: 2px 2px 4px 4px;
+}
+
+.xmas-bulb-warm .xmas-bulb-glass {
+  background: radial-gradient(circle at 40% 35%, #ffffff 0%, #ffeec2 52%, #e8c77b 100%);
+  box-shadow:
+    0 1px 5px 1px var(--xmas-warm-glow),
+    0 2px 12px 2px rgba(255, 232, 180, 0.25);
+}
+
+.xmas-bulb-gold .xmas-bulb-glass {
+  background: radial-gradient(circle at 40% 35%, #fff7db 0%, #e6c166 55%, #b88e35 100%);
+  box-shadow:
+    0 1px 5px 1px var(--xmas-gold-glow),
+    0 2px 12px 2px rgba(216, 180, 100, 0.24);
+}
+
+.xmas-bulb-red .xmas-bulb-glass {
+  background: radial-gradient(circle at 40% 35%, #ffd2d5 0%, #d2555d 52%, #9e2e36 100%);
+  box-shadow:
+    0 1px 5px 1px var(--xmas-red-glow),
+    0 2px 12px 2px rgba(201, 74, 82, 0.24);
+}
+
+.xmas-bulb-green .xmas-bulb-glass {
+  background: radial-gradient(circle at 40% 35%, #c9f2dd 0%, #3d9a6f 52%, #226647 100%);
+  box-shadow:
+    0 1px 5px 1px var(--xmas-green-glow),
+    0 2px 12px 2px rgba(56, 143, 102, 0.24);
+}
+
+/* Lighter halo on light mode so bulbs look refined and not muddy */
+html:not(.theme-dark):not(.theme-eye) .xmas-bulb-warm .xmas-bulb-glass {
+  background: radial-gradient(circle at 40% 35%, #fffdf7 0%, #f0cd7e 60%, #c99d3b 100%);
+  box-shadow: 0 1px 4px rgba(201, 157, 59, 0.45);
+}
+
+@keyframes xmas-bulb-breathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── Subtle Ornament Gentle Sway ── */
+.xmas-ornament {
+  transform-origin: top center;
+  animation: xmas-sway 7s ease-in-out infinite;
+}
+
+@keyframes xmas-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* ── Seasonal Surface & Card Accents ── */
+body.xmas-theme .xmas-hero-pill,
+html.theme-dark body.xmas-theme .xmas-hero-pill {
+  border-color: rgba(216, 180, 100, 0.35) !important;
+  background: linear-gradient(90deg, rgba(216, 180, 100, 0.08), rgba(56, 143, 102, 0.06)) !important;
+}
+
+body.xmas-theme .xmas-showcase-frame,
+html.theme-dark body.xmas-theme .xmas-showcase-frame {
+  border-color: rgba(216, 180, 100, 0.28) !important;
+  box-shadow:
+    0 20px 45px -16px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(216, 180, 100, 0.12),
+    0 0 28px -10px rgba(216, 180, 100, 0.2);
+}
+
+body.xmas-theme .xmas-countdown-card,
+html.theme-dark body.xmas-theme .xmas-countdown-card {
+  background: linear-gradient(135deg, #1b2823 0%, #1d222b 60%, #2a1d20 100%) !important;
+  border: 1px solid rgba(216, 180, 100, 0.32) !important;
+  color: #f8f2e4 !important;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45), 0 0 18px -6px rgba(216, 180, 100, 0.18) !important;
+}
+
+.xmas-card-accent {
+  position: relative;
+}
+
+.xmas-card-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 180, 100, 0.42),
+    rgba(56, 143, 102, 0.25),
+    transparent
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.xmas-card-accent:hover::before {
+  opacity: 0.95;
+}
+
+body.xmas-theme .xmas-stat-card:hover,
+html.theme-dark body.xmas-theme .xmas-stat-card:hover {
+  border-color: rgba(216, 180, 100, 0.38) !important;
+  box-shadow: 0 10px 26px -12px rgba(216, 180, 100, 0.22);
+}
+
+.xmas-course-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 180, 100, 0.55),
+    rgba(201, 74, 82, 0.32),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.xmas-course-card:hover::after {
+  opacity: 1;
+}
+
+body.xmas-theme .xmas-auth-card,
+html.theme-dark body.xmas-theme .xmas-auth-card {
+  border-color: rgba(216, 180, 100, 0.28) !important;
+  box-shadow:
+    0 24px 50px -16px rgba(0, 0, 0, 0.38),
+    0 0 32px -14px rgba(216, 180, 100, 0.18) !important;
+}
+
+html.theme-dark .xmas-architect-section {
+  background-color: #0b0d11 !important;
+}
+
+.xmas-btn-warm:hover {
+  box-shadow: 0 8px 24px -8px rgba(216, 180, 100, 0.35);
+}
+
+.xmas-gold-text {
+  color: var(--xmas-gold);
+}
+
+/* ── Mobile Responsiveness: Keep density light & crisp on phones ── */
+@media (max-width: 640px) {
+  .xmas-hide-mobile {
+    display: none !important;
+  }
+
+  .xmas-lights-row {
+    padding: 0 6px;
+  }
+
+  .xmas-lights-row .xmas-bulb:nth-child(n+21) {
+    display: none;
+  }
+
+  .xmas-bulb-glass {
+    width: 4.5px;
+    height: 6px;
+  }
+}
+
+/* ── Keep Eye Protect Mode overrides harmonious with seasonal surfaces ── */
+html.theme-eye .xmas-countdown-card {
+  background-image: linear-gradient(135deg, #252722 0%, #24211f 100%) !important;
+}
+
+html.theme-eye .xmas-hero-pill {
+  background-image: none !important;
+  background-color: rgba(255, 223, 163, 0.06) !important;
+}
+
+/* ── Accessibility: Respect prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-dot,
+  .xmas-snow-flake,
+  .xmas-twinkle-star,
+  .xmas-bulb,
+  .xmas-ornament {
+    animation: none !important;
+  }
+
+  /* Keep a handful of calm, static ambient snow specks instead of frozen mid-entry */
+  .xmas-snow-dot,
+  .xmas-snow-flake {
+    display: none;
+  }
+
+  .xmas-twinkle-star {
+    opacity: 0.45;
+  }
+
+  .xmas-bulb {
+    opacity: 0.92;
+  }
+}
