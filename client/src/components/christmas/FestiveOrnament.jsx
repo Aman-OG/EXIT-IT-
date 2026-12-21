@@ -10,6 +10,8 @@ export const HangingOrnament = ({
   color = 'gold',
   size = 24,
   lineHeight = 28,
+  delay = '0s',
+  duration = '7s',
   className = '',
 }) => {
   if (!CHRISTMAS_THEME_ENABLED) return null;
@@ -29,6 +31,7 @@ export const HangingOrnament = ({
       viewBox={`0 0 32 ${totalHeight}`}
       fill="none"
       className={`xmas-ornament pointer-events-none select-none ${className}`}
+      style={{ animationDelay: delay, animationDuration: duration }}
       aria-hidden="true"
     >
       {/* Hairline hanging thread */}

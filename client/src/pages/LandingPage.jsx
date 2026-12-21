@@ -124,6 +124,18 @@ const LandingPage = () => {
 
       {/* HERO SECTION */}
       <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto flex items-center min-h-[calc(100vh-4rem)]">
+        {/* Subtle hanging bauble clusters draped from under the top header lights */}
+        <div className="hidden xl:flex items-start gap-3 absolute top-16 left-3 2xl:left-0 z-20 pointer-events-none">
+          <HangingOrnament color="green" size={16} lineHeight={18} delay="-1.2s" duration="7.8s" />
+          <HangingOrnament color="gold" size={20} lineHeight={36} delay="-3.1s" duration="6.8s" />
+          <HangingOrnament color="red" size={15} lineHeight={14} delay="-0.4s" duration="8.2s" />
+        </div>
+        <div className="hidden xl:flex items-start gap-3 absolute top-16 right-3 2xl:right-0 z-20 pointer-events-none">
+          <HangingOrnament color="red" size={18} lineHeight={30} delay="-2.3s" duration="7.4s" />
+          <HangingOrnament color="gold" size={22} lineHeight={56} delay="-4.0s" duration="8.4s" />
+          <HangingOrnament color="green" size={16} lineHeight={22} delay="-1.6s" duration="7.9s" />
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
           
           {/* Left Column: Headline & Action */}
@@ -185,10 +197,13 @@ const LandingPage = () => {
             <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px]">
               {/* Subtle hanging festive ornaments flanking the showcase frame */}
               <div className="hidden sm:block absolute -top-9 left-6 z-20">
-                <HangingOrnament color="gold" size={22} lineHeight={22} />
+                <HangingOrnament color="gold" size={22} lineHeight={22} delay="-0.8s" duration="6.9s" />
+              </div>
+              <div className="hidden sm:block absolute -top-11 left-1/2 -translate-x-1/2 z-20">
+                <HangingOrnament color="green" size={17} lineHeight={16} delay="-2.7s" duration="7.6s" />
               </div>
               <div className="hidden sm:block absolute -top-7 right-8 z-20">
-                <HangingOrnament color="red" size={18} lineHeight={16} />
+                <HangingOrnament color="red" size={19} lineHeight={16} delay="-1.9s" duration="8.1s" />
               </div>
 
               {/* Glass Frame Card */}
@@ -209,6 +224,13 @@ const LandingPage = () => {
       {/* KPI DASHBOARD HIGHLIGHTS (3 Cards) */}
       <section className="relative w-full py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-y border-text/10 bg-text/[0.02]">
         <StringLights variant="subtle" />
+        <div className="hidden md:flex items-start gap-5 absolute top-0 right-12 lg:right-20 z-20 pointer-events-none">
+          <HangingOrnament color="green" size={20} lineHeight={26} delay="-1.5s" duration="7.5s" />
+          <HangingOrnament color="gold" size={24} lineHeight={48} delay="-3.4s" duration="6.7s" />
+        </div>
+        <div className="hidden lg:flex items-start gap-4 absolute top-0 left-12 z-20 pointer-events-none">
+          <HangingOrnament color="red" size={19} lineHeight={30} delay="-2.1s" duration="8.0s" />
+        </div>
         <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
           
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 border-b border-text/10 pb-5">
@@ -282,7 +304,7 @@ const LandingPage = () => {
       </section>
 
       {/* CURRICULUM SECTION: ALL 15 COURSES */}
-      <section id="courses" className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto space-y-10 sm:space-y-12">
+      <section id="courses" className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto space-y-10 sm:space-y-12">
         <div className="flex flex-col items-center text-center space-y-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">Full Curriculum</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight">
@@ -350,10 +372,26 @@ const LandingPage = () => {
             );
           })}
         </div>
+
+        {/* Placed last with !mt-0 so Tailwind space-y doesn't shift section heading or ornaments */}
+        <div className="hidden md:flex items-start gap-4 absolute top-0 left-8 lg:left-16 z-10 pointer-events-none !mt-0">
+          <HangingOrnament color="gold" size={22} lineHeight={44} delay="-0.6s" duration="7.3s" />
+          <HangingOrnament color="green" size={17} lineHeight={24} delay="-2.8s" duration="8.3s" />
+        </div>
+        <div className="hidden md:flex items-start gap-4 absolute top-0 right-8 lg:right-16 z-10 pointer-events-none !mt-0">
+          <HangingOrnament color="red" size={20} lineHeight={36} delay="-1.7s" duration="7.1s" />
+          <HangingOrnament color="gold" size={18} lineHeight={58} delay="-3.8s" duration="7.9s" />
+        </div>
       </section>
 
       {/* CORE CAPABILITIES: "Start your journey." (3 Columns) */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-text/[0.02] border-y border-text/5">
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-text/[0.02] border-y border-text/5">
+        <StringLights variant="subtle" />
+        <div className="hidden md:flex items-start gap-5 absolute top-0 right-10 lg:right-20 z-20 pointer-events-none">
+          <HangingOrnament color="red" size={20} lineHeight={28} delay="-0.9s" duration="7.6s" />
+          <HangingOrnament color="gold" size={26} lineHeight={54} delay="-3.2s" duration="6.9s" />
+          <HangingOrnament color="green" size={18} lineHeight={20} delay="-2.0s" duration="8.2s" />
+        </div>
         <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
           
           <div className="space-y-3 text-center sm:text-left">
@@ -508,7 +546,14 @@ const LandingPage = () => {
 
       {/* FINAL CALLOUT SECTION */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card p-6 sm:p-10 md:p-14 rounded-3xl border border-text/10 shadow-2xl">
+        <div className="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card p-6 sm:p-10 md:p-14 rounded-3xl border border-text/10 shadow-2xl xmas-card-accent">
+          <div className="hidden sm:flex items-start gap-4 absolute top-0 left-10 z-10 pointer-events-none">
+            <HangingOrnament color="red" size={19} lineHeight={22} delay="-1.1s" duration="7.4s" />
+          </div>
+          <div className="hidden sm:flex items-start gap-4 absolute top-0 right-10 z-10 pointer-events-none">
+            <HangingOrnament color="green" size={18} lineHeight={18} delay="-2.5s" duration="8.0s" />
+            <HangingOrnament color="gold" size={23} lineHeight={38} delay="-0.5s" duration="6.8s" />
+          </div>
           
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center sm:text-left">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight">
@@ -561,7 +606,15 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 sm:py-16 border-t border-text/10 bg-background text-center px-4 sm:px-6">
+      <footer className="relative py-12 sm:py-16 border-t border-text/10 bg-background text-center px-4 sm:px-6">
+        <div className="hidden sm:flex items-start gap-4 absolute top-0 left-12 md:left-24 z-10 pointer-events-none">
+          <HangingOrnament color="gold" size={18} lineHeight={26} delay="-1.8s" duration="7.2s" />
+          <HangingOrnament color="red" size={15} lineHeight={16} delay="-3.5s" duration="8.1s" />
+        </div>
+        <div className="hidden sm:flex items-start gap-4 absolute top-0 right-12 md:right-24 z-10 pointer-events-none">
+          <HangingOrnament color="green" size={16} lineHeight={18} delay="-0.7s" duration="7.7s" />
+          <HangingOrnament color="gold" size={20} lineHeight={32} delay="-2.9s" duration="6.9s" />
+        </div>
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex items-center justify-center space-x-2.5">
             <FestiveLogoBadge hatSize={17} hatClassName="-top-2 -left-1.5">
