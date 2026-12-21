@@ -43,7 +43,7 @@ const Navbar = ({ toggleSidebar }) => {
   };
 
   return (
-    <header className="h-14 bg-card border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between pl-0 pr-2 md:pr-3 relative z-30 shadow-sm xmas-navbar">
+    <header className="h-14 bg-card border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between pl-0 pr-2 md:pr-3 relative z-30 md:z-[45] shadow-sm xmas-navbar">
       <div className="flex items-center">
         <button className="text-text p-1 md:hidden hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors ml-1" onClick={toggleSidebar}>
           <Menu size={20} />
