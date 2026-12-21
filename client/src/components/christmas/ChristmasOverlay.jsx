@@ -5,7 +5,7 @@ import Snowfall from './Snowfall';
 
 /**
  * Global seasonal mount component.
- * - Adds `.xmas-theme` class to <html> while active (does not touch ThemeContext or DB).
+ * - Adds `.xmas-theme` class to <body> and `data-xmas="true"` on <html> while active (does not touch ThemeContext or DB).
  * - Renders subtle snowfall except on study/quiz/exam routes where focus matters most.
  *
  * To remove the Christmas theme after the season:

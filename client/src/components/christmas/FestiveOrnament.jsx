@@ -1,5 +1,6 @@
 import React from 'react';
 import { CHRISTMAS_THEME_ENABLED } from './christmasConfig';
+import SantaHatAccent from './SantaHatAccent';
 
 /**
  * Minimal modern hanging bauble ornament (SVG line-art + muted color fill).
