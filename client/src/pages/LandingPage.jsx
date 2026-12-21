@@ -10,6 +10,8 @@ import { ThemeContext } from '../context/ThemeContext';
 import ExitItLogo from '../components/ExitItLogo';
 import FeedbackModal from '../components/FeedbackModal';
 import graduationHat from '../assets/graduation hat.jpg';
+import StringLights from '../components/christmas/StringLights';
+import { FestiveLogoBadge, FestiveSnowflake, HangingOrnament } from '../components/christmas/FestiveOrnament';
 
 const COURSES_LIST = [
   { title: 'Computer Maintenance and Technical Support', code: 'CMTS301', category: 'Hardware & Systems', icon: Cpu },
@@ -63,15 +65,17 @@ const LandingPage = () => {
       
       {/* Background Decorative Ambient Gradients */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-32 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute top-20 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
+        <div className="absolute -top-32 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl xmas-glow-primary" />
+        <div className="absolute top-20 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl xmas-glow-secondary" />
       </div>
 
       {/* Navigation Header */}
-      <nav className="fixed top-0 w-full z-40 px-4 sm:px-6 md:px-12 py-3 border-b border-text/5 bg-background/85 backdrop-blur-xl transition-all h-16 flex items-center">
+      <nav className="fixed top-0 w-full z-40 px-4 sm:px-6 md:px-12 py-3 border-b border-text/5 bg-background/85 backdrop-blur-xl transition-all h-16 flex items-center xmas-navbar">
         <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2.5 group cursor-pointer">
-            <ExitItLogo size={30} />
+            <FestiveLogoBadge hatSize={18} hatClassName="-top-2 -left-1.5">
+              <ExitItLogo size={30} />
+            </FestiveLogoBadge>
             <span className="text-xl sm:text-2xl font-bold font-outfit tracking-tight">
               <span className="text-primary">EX-</span><span className="text-accent italic">IT</span>
             </span>
@@ -108,13 +112,14 @@ const LandingPage = () => {
 
             <Link 
               to="/register" 
-              className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-text text-background text-[11px] sm:text-xs font-bold rounded-full hover:opacity-90 transition-all active:scale-95 uppercase tracking-wider shadow-md flex items-center space-x-1.5"
+              className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-text text-background text-[11px] sm:text-xs font-bold rounded-full hover:opacity-90 transition-all active:scale-95 uppercase tracking-wider shadow-md flex items-center space-x-1.5 xmas-btn-warm"
             >
               <span>Get Started</span>
               <ArrowRight size={13} className="hidden sm:inline" />
             </Link>
           </div>
         </div>
+        <StringLights variant="header" />
       </nav>
 
       {/* HERO SECTION */}
@@ -124,8 +129,8 @@ const LandingPage = () => {
           {/* Left Column: Headline & Action */}
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
             
-            <div className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-text/5 border border-text/10 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-text/70">
-              <Sparkles size={13} className="text-primary animate-pulse" />
+            <div className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-text/5 border border-text/10 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-text/70 xmas-hero-pill">
+              <FestiveSnowflake size={12} className="xmas-gold-text" />
               <span>Ethiopian National Exit Exam Ecosystem</span>
             </div>
             
@@ -143,7 +148,7 @@ const LandingPage = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
               <Link 
                 to="/register" 
-                className="w-full sm:w-auto px-7 py-3.5 sm:py-4 bg-text text-background font-bold text-xs sm:text-sm rounded-full hover:opacity-90 transition-all shadow-xl flex items-center justify-center space-x-2.5 tracking-wider uppercase group active:scale-95"
+                className="w-full sm:w-auto px-7 py-3.5 sm:py-4 bg-text text-background font-bold text-xs sm:text-sm rounded-full hover:opacity-90 transition-all shadow-xl flex items-center justify-center space-x-2.5 tracking-wider uppercase group active:scale-95 xmas-btn-warm"
               >
                 <span>Start Practicing Free</span>
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
@@ -178,9 +183,16 @@ const LandingPage = () => {
           {/* Right Column: Graduation Hat Visual Showcase */}
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
             <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px]">
-              
+              {/* Subtle hanging festive ornaments flanking the showcase frame */}
+              <div className="hidden sm:block absolute -top-9 left-6 z-20">
+                <HangingOrnament color="gold" size={22} lineHeight={22} />
+              </div>
+              <div className="hidden sm:block absolute -top-7 right-8 z-20">
+                <HangingOrnament color="red" size={18} lineHeight={16} />
+              </div>
+
               {/* Glass Frame Card */}
-              <div className="p-2 sm:p-2.5 rounded-3xl bg-card border border-text/10 shadow-2xl overflow-hidden relative group">
+              <div className="p-2 sm:p-2.5 rounded-3xl bg-card border border-text/10 shadow-2xl overflow-hidden relative group xmas-showcase-frame">
                 <img 
                   src={graduationHat} 
                   alt="Graduation Cap and Diploma" 
@@ -195,7 +207,8 @@ const LandingPage = () => {
       </section>
 
       {/* KPI DASHBOARD HIGHLIGHTS (3 Cards) */}
-      <section className="w-full py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-y border-text/10 bg-text/[0.02]">
+      <section className="relative w-full py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-y border-text/10 bg-text/[0.02]">
+        <StringLights variant="subtle" />
         <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
           
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 border-b border-text/10 pb-5">
@@ -216,7 +229,7 @@ const LandingPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             
             {/* Card 1 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-5 group">
+            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-primary tracking-tight">15 / 15</span>
                 <div className="p-3 bg-primary/10 rounded-2xl text-primary group-hover:scale-110 transition-transform">
@@ -232,7 +245,7 @@ const LandingPage = () => {
             </div>
 
             {/* Card 2 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between space-y-5 group">
+            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-emerald-500 tracking-tight">860+</span>
                 <div className="p-3 bg-emerald-500/10 rounded-2xl text-emerald-500 group-hover:scale-110 transition-transform">
@@ -248,7 +261,7 @@ const LandingPage = () => {
             </div>
 
             {/* Card 3 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between space-y-5 group">
+            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-accent tracking-tight">100%</span>
                 <div className="p-3 bg-accent/10 rounded-2xl text-accent group-hover:scale-110 transition-transform">
@@ -304,7 +317,7 @@ const LandingPage = () => {
             return (
               <div 
                 key={course.code} 
-                className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-card border border-text/10 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-lg space-y-3.5 group flex flex-col justify-between"
+                className="relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-card border border-text/10 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-lg space-y-3.5 group flex flex-col justify-between xmas-course-card"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -416,7 +429,7 @@ const LandingPage = () => {
       </section>
 
       {/* SECTION: The Architect (Aman Baye) - Clean GitHub Profile & Repo Links */}
-      <section className={`py-20 sm:py-28 px-4 sm:px-6 md:px-12 relative overflow-hidden transition-colors ${theme === 'dark' ? 'bg-slate-950 text-white' : 'bg-white text-slate-950'}`}>
+      <section className={`py-20 sm:py-28 px-4 sm:px-6 md:px-12 relative overflow-hidden transition-colors xmas-architect-section ${theme === 'dark' ? 'bg-slate-950 text-white' : 'bg-white text-slate-950'}`}>
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 sm:gap-16 relative z-10">
           
           {/* Creator Photo */}
@@ -551,7 +564,9 @@ const LandingPage = () => {
       <footer className="py-12 sm:py-16 border-t border-text/10 bg-background text-center px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex items-center justify-center space-x-2.5">
-            <ExitItLogo size={28} />
+            <FestiveLogoBadge hatSize={17} hatClassName="-top-2 -left-1.5">
+              <ExitItLogo size={28} />
+            </FestiveLogoBadge>
             <span className="text-2xl sm:text-3xl font-bold font-outfit tracking-tight">
               <span className="text-primary">EX-</span><span className="text-accent italic">IT</span>
             </span>

@@ -4,6 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, AlertCircle, ShieldCheck, Sparkles, Flame, BookOpen, Mail, Award, Check } from 'lucide-react';
 import GoogleAuthButton from '../components/GoogleAuthButton';
 import ExitItLogo from '../components/ExitItLogo';
+import StringLights from '../components/christmas/StringLights';
+import { FestiveLogoBadge, HangingOrnament } from '../components/christmas/FestiveOrnament';
 
 const Register = () => {
   const [error, setError] = useState('');
@@ -90,26 +92,37 @@ const Register = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12 relative overflow-hidden font-inter">
       
+      {/* Festive string lights across top edge */}
+      <StringLights variant="header" className="!top-0 !bottom-auto" />
+
       {/* Background ambient decorative glows */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none xmas-glow-primary" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none xmas-glow-secondary" />
 
       {/* Back to Home Link */}
       <Link 
         to="/" 
-        className="absolute top-6 left-6 z-20 flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-text/60 hover:text-text transition-colors"
+        className="absolute top-8 left-6 z-20 flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-text/60 hover:text-text transition-colors"
       >
         <ArrowLeft size={16} />
         <span>Back to Home</span>
       </Link>
 
       {/* Centered Auth Card */}
-      <div className="max-w-md w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative z-10">
+      <div className="max-w-md w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative z-10 overflow-hidden xmas-auth-card">
+        <div className="absolute top-0 left-7 opacity-85 pointer-events-none">
+          <HangingOrnament color="green" size={16} lineHeight={14} />
+        </div>
+        <div className="absolute top-0 right-7 opacity-85 pointer-events-none">
+          <HangingOrnament color="gold" size={18} lineHeight={18} />
+        </div>
         
         {/* Brand Logo & Title Header */}
         <div className="flex flex-col items-center text-center space-y-2 pt-2">
           <Link to="/" className="flex items-center space-x-2.5 group">
-            <ExitItLogo size={42} />
+            <FestiveLogoBadge hatSize={22} hatClassName="-top-2.5 -left-2">
+              <ExitItLogo size={42} />
+            </FestiveLogoBadge>
             <span className="text-2xl font-black font-outfit tracking-tighter text-primary">
               EX-<span className="italic text-accent">IT</span>
             </span>

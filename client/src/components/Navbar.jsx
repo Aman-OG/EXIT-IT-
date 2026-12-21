@@ -1,5 +1,5 @@
 import React, { useContext, useState, useRef, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
 import { AuthContext } from '../context/AuthContext';
 import { LogOut, Sun, Moon, Book, Eye, Menu, User, Flame, Snowflake, Trophy, Users, MessageSquare } from 'lucide-react';
@@ -7,11 +7,16 @@ import ExitItLogo from './ExitItLogo';
 import NotificationBell from './NotificationBell';
 import FeedbackModal from './FeedbackModal';
 import { getAvatarUrl } from '../utils/avatar';
+import StringLights from './christmas/StringLights';
+import { FestiveLogoBadge } from './christmas/FestiveOrnament';
+import { CHRISTMAS_QUIET_ROUTES } from './christmas/christmasConfig';
 
 const Navbar = ({ toggleSidebar }) => {
   const { theme, setTheme } = useContext(ThemeContext);
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
+  const isQuietRoute = CHRISTMAS_QUIET_ROUTES.some((prefix) => location.pathname.startsWith(prefix));
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -38,19 +43,23 @@ const Navbar = ({ toggleSidebar }) => {
   };
 
   return (
-    <header className="h-14 bg-card border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between pl-0 pr-2 md:pr-3 relative z-30 shadow-sm">
+    <header className="h-14 bg-card border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between pl-0 pr-2 md:pr-3 relative z-30 shadow-sm xmas-navbar">
       <div className="flex items-center">
         <button className="text-text p-1 md:hidden hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors ml-1" onClick={toggleSidebar}>
           <Menu size={20} />
         </button>
         <Link to="/" className="hidden md:flex items-center space-x-1.5 pl-2 hover:opacity-80 transition-opacity">
-          <ExitItLogo size={24} />
+          <FestiveLogoBadge hatSize={15} hatClassName="-top-1.5 -left-1">
+            <ExitItLogo size={24} />
+          </FestiveLogoBadge>
           <h1 className="text-sm font-black tracking-tight leading-tight">
             <span className="text-primary">EX-</span><span className="italic text-accent">IT</span>
           </h1>
         </Link>
         <Link to="/" className="md:hidden flex items-center space-x-1 ml-1 hover:opacity-80 transition-opacity">
-          <ExitItLogo size={24} />
+          <FestiveLogoBadge hatSize={14} hatClassName="-top-1.5 -left-1">
+            <ExitItLogo size={24} />
+          </FestiveLogoBadge>
           <h1 className="text-xs font-black tracking-tight leading-tight">
             <span className="text-primary">EX-</span><span className="italic text-accent">IT</span>
           </h1>
@@ -269,6 +278,7 @@ const Navbar = ({ toggleSidebar }) => {
           )}
         </div>
       </div>
+      <StringLights variant={isQuietRoute ? 'subtle' : 'header'} className={isQuietRoute ? '!top-auto !-bottom-7 !opacity-45' : ''} />
       <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </header>
   );

@@ -28,7 +28,7 @@ export const CardFooter = ({ children, className = '', ...props }) => (
 );
 
 export const StatCard = ({ icon: Icon, label, value, colorClass = 'bg-primary/10 text-primary' }) => (
-  <div className="group bg-card p-6 rounded-2xl shadow-sm border border-neutral-200 dark:border-neutral-800 flex items-center space-x-5 cursor-pointer hover:border-primary/40 hover:shadow-md transition-all duration-300">
+  <div className="group bg-card p-6 rounded-2xl shadow-sm border border-neutral-200 dark:border-neutral-800 flex items-center space-x-5 cursor-pointer hover:border-primary/40 hover:shadow-md transition-all duration-300 xmas-stat-card xmas-card-accent">
     <div className={`p-4 rounded-xl transition-transform group-hover:scale-110 ${colorClass}`}>
       <Icon size={26} strokeWidth={2.5} />
     </div>

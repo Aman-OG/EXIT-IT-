@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { LayoutDashboard, BookOpen, Map, FileText, CheckSquare, Award, Trophy, X, Shield, Users as UsersIcon, Flag, User, BarChart2, Brain, UserPlus, MessageSquare } from 'lucide-react';
 import ExitItLogo from './ExitItLogo';
+import { FestiveLogoBadge } from './christmas/FestiveOrnament';
 
 const Sidebar = ({ isOpen, setIsOpen }) => {
   const { user } = useContext(AuthContext);
@@ -40,7 +41,9 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
         {/* Mobile Header - matches navbar height */}
         <div className={`h-14 flex items-center justify-between px-3 border-b border-neutral-200 dark:border-neutral-800 flex-shrink-0 md:hidden`}>
           <div className="flex items-center space-x-1.5">
-            <ExitItLogo size={20} />
+            <FestiveLogoBadge hatSize={13} hatClassName="-top-1.5 -left-1">
+              <ExitItLogo size={20} />
+            </FestiveLogoBadge>
             <span className="font-black text-xs leading-none">
               <span className="text-primary">EX-</span><span className="italic text-accent">IT</span>
             </span>
