@@ -451,6 +451,93 @@ html.theme-dark .xmas-architect-section {
   color: var(--xmas-gold);
 }
 
+/* ── Plush Snow Caps & Section Snowbanks ── */
+:root {
+  --xmas-snow-top: #ffffff;
+  --xmas-snow-mid: #f1f5f9;
+  --xmas-snow-shade: #d2deec;
+  --xmas-snow-edge: rgba(148, 163, 184, 0.42);
+}
+
+html.theme-dark[data-xmas="true"],
+html.theme-dark body.xmas-theme {
+  --xmas-snow-top: #ffffff;
+  --xmas-snow-mid: #eef4fb;
+  --xmas-snow-shade: #c7d6e8;
+  --xmas-snow-edge: transparent;
+}
+
+html.theme-eye[data-xmas="true"],
+html.theme-eye body.xmas-theme {
+  --xmas-snow-top: #f7eedc;
+  --xmas-snow-mid: #e6dac4;
+  --xmas-snow-shade: #c7b99f;
+  --xmas-snow-edge: transparent;
+}
+
+html.theme-study[data-xmas="true"],
+html.theme-study body.xmas-theme {
+  --xmas-snow-top: #fffdf8;
+  --xmas-snow-mid: #f2ebe0;
+  --xmas-snow-shade: #ddd2be;
+  --xmas-snow-edge: rgba(139, 115, 76, 0.25);
+}
+
+.xmas-snowcap {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  z-index: 15;
+  line-height: 0;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+}
+
+html.theme-dark .xmas-snowcap,
+html.theme-eye .xmas-snowcap {
+  filter: drop-shadow(0 2px 6px rgba(190, 215, 240, 0.22));
+}
+
+.xmas-snowcap-lg {
+  top: -10px;
+}
+
+.xmas-snowcap-md {
+  top: -8px;
+}
+
+.xmas-snowcap-sm {
+  top: -5px;
+  left: -2px;
+  right: -2px;
+}
+
+.xmas-snowcap-svg {
+  display: block;
+  width: 100%;
+}
+
+/* Repeating full-width snow horizon bank along horizontal section borders */
+.xmas-snowbank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 20px;
+  z-index: 12;
+  overflow: hidden;
+  line-height: 0;
+  filter: drop-shadow(0 -1px 4px rgba(255, 255, 255, 0.14));
+}
+
+html:not(.theme-dark):not(.theme-eye) .xmas-snowbank {
+  filter: drop-shadow(0 -1px 3px rgba(148, 163, 184, 0.25));
+}
+
+.xmas-snowbank-svg {
+  display: block;
+  width: 100%;
+}
+
 /* ── Mobile Responsiveness: Keep density light & crisp on phones ── */
 @media (max-width: 640px) {
   .xmas-hide-mobile {

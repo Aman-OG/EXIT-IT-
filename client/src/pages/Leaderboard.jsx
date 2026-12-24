@@ -4,6 +4,8 @@ import { AuthContext } from '../context/AuthContext';
 import { Trophy, Flame, Medal, Award, Crown, Target, BookOpen, ChevronUp, Sparkles, UserPlus, UserCheck, Clock } from 'lucide-react';
 import { getAvatarUrl } from '../utils/avatar';
 import { LeaderboardSkeleton } from '../components/Skeleton';
+import SnowCap from '../components/christmas/SnowCap';
+import { FestiveHolly } from '../components/christmas/FestiveOrnament';
 
 const ScholarAvatarWithHover = ({ 
   user, 
@@ -222,7 +224,10 @@ const Leaderboard = () => {
                     <Trophy size={42} className="text-primary drop-shadow-[0_0_8px_rgba(var(--color-primary-rgb),0.5)]" />
                 </div>
                 <div>
-                    <h1 className="text-4xl lg:text-6xl font-black text-text tracking-tight mb-4">Hall of Fame</h1>
+                    <h1 className="text-4xl lg:text-6xl font-black text-text tracking-tight mb-4 flex items-center justify-center lg:justify-start gap-3 flex-wrap">
+                        <span>Hall of Fame</span>
+                        <FestiveHolly size={28} />
+                    </h1>
                     <p className="text-text/60 max-w-lg lg:mx-0 mx-auto font-medium text-lg leading-relaxed">
                         Compete with the top scholars. Rankings are determined by total points earned through quizzes, exams, and daily mastery.
                     </p>
@@ -321,7 +326,7 @@ const Leaderboard = () => {
       </div>
 
       {/* THE LIST SECTION */}
-      <div className="max-w-5xl mx-auto w-full px-6 lg:px-12 py-12 space-y-4 relative z-10">
+      <div className="max-w-5xl mx-auto w-full px-6 lg:px-12 py-12 space-y-5 relative z-10">
         <div className="flex items-center justify-between px-6 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-text/30">
             <div className="flex items-center space-x-12">
                 <span>Rank Position</span>
@@ -333,12 +338,13 @@ const Leaderboard = () => {
         {rest.length > 0 ? rest.map((u, i) => (
             <div 
               key={u.id || `rest-${u.rank}-${i}`}
-              className={`group flex items-center justify-between p-4 rounded-[1.5rem] border transition-all duration-500 ${
+              className={`relative group flex items-center justify-between p-4 rounded-[1.5rem] border transition-all duration-500 ${
                 ((u.id === authUser?.id && authUser?.id) || u.is_self_incognito)
                 ? 'bg-primary/5 border-primary/40 shadow-xl shadow-primary/5 -translate-y-1' 
                 : 'bg-card border-neutral-200 dark:border-neutral-800 hover:border-primary/40 hover:-translate-y-1 hover:shadow-2xl dark:shadow-none'
               }`}
             >
+                <SnowCap size="sm" variant={i % 3} />
                 <div className="flex items-center space-x-6 md:space-x-10">
                     <div className="w-10 text-center">
                         <span className={`text-xl font-black ${((u.id === authUser?.id && authUser?.id) || u.is_self_incognito) ? 'text-primary' : 'text-text/20'}`}>#{u.rank}</span>

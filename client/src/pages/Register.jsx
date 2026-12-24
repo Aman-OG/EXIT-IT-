@@ -6,6 +6,7 @@ import GoogleAuthButton from '../components/GoogleAuthButton';
 import ExitItLogo from '../components/ExitItLogo';
 import StringLights from '../components/christmas/StringLights';
 import { FestiveLogoBadge, HangingOrnament } from '../components/christmas/FestiveOrnament';
+import SnowCap from '../components/christmas/SnowCap';
 
 const Register = () => {
   const [error, setError] = useState('');
@@ -109,7 +110,9 @@ const Register = () => {
       </Link>
 
       {/* Centered Auth Card */}
-      <div className="max-w-md w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative z-10 overflow-hidden xmas-auth-card">
+      <div className="max-w-md w-full relative z-10">
+        <SnowCap size="lg" variant={2} />
+        <div className="w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden xmas-auth-card">
         <div className="absolute top-0 left-7 opacity-85 pointer-events-none">
           <HangingOrnament color="green" size={16} lineHeight={14} />
         </div>
@@ -195,6 +198,7 @@ const Register = () => {
           Fast & secure login. No passwords to remember—your verified Google email automatically links your learning progress.
         </p>
 
+        </div>
       </div>
     </div>
   );

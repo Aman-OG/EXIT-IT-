@@ -6,6 +6,7 @@ import GoogleAuthButton from '../components/GoogleAuthButton';
 import ExitItLogo from '../components/ExitItLogo';
 import StringLights from '../components/christmas/StringLights';
 import { FestiveLogoBadge, HangingOrnament } from '../components/christmas/FestiveOrnament';
+import SnowCap from '../components/christmas/SnowCap';
 
 const Login = () => {
   const [error, setError] = useState('');
@@ -109,7 +110,9 @@ const Login = () => {
       </Link>
 
       {/* Centered Auth Card */}
-      <div className="max-w-md w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative z-10 overflow-hidden xmas-auth-card">
+      <div className="max-w-md w-full relative z-10">
+        <SnowCap size="lg" variant={0} />
+        <div className="w-full bg-card rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden xmas-auth-card">
         <div className="absolute top-0 left-7 opacity-85 pointer-events-none">
           <HangingOrnament color="red" size={16} lineHeight={14} />
         </div>
@@ -195,6 +198,7 @@ const Login = () => {
           By signing in, you agree to our Terms of Service. We only use your verified Google email for platform communications.
         </p>
 
+        </div>
       </div>
     </div>
   );

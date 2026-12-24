@@ -11,7 +11,8 @@ import ExitItLogo from '../components/ExitItLogo';
 import FeedbackModal from '../components/FeedbackModal';
 import graduationHat from '../assets/graduation hat.jpg';
 import StringLights from '../components/christmas/StringLights';
-import { FestiveLogoBadge, FestiveSnowflake, HangingOrnament } from '../components/christmas/FestiveOrnament';
+import { FestiveLogoBadge, FestiveSnowflake, FestiveHolly, HangingOrnament } from '../components/christmas/FestiveOrnament';
+import SnowCap from '../components/christmas/SnowCap';
 
 const COURSES_LIST = [
   { title: 'Computer Maintenance and Technical Support', code: 'CMTS301', category: 'Hardware & Systems', icon: Cpu },
@@ -207,12 +208,15 @@ const LandingPage = () => {
               </div>
 
               {/* Glass Frame Card */}
-              <div className="p-2 sm:p-2.5 rounded-3xl bg-card border border-text/10 shadow-2xl overflow-hidden relative group xmas-showcase-frame">
+              <div className="relative">
+                <SnowCap size="lg" variant={1} />
+                <div className="p-2 sm:p-2.5 rounded-3xl bg-card border border-text/10 shadow-2xl overflow-hidden relative group xmas-showcase-frame">
                 <img 
                   src={graduationHat} 
                   alt="Graduation Cap and Diploma" 
                   className="w-full h-auto object-cover rounded-2xl shadow-sm transition-transform duration-500 group-hover:scale-[1.02] max-h-[380px]"
                 />
+                </div>
               </div>
 
             </div>
@@ -223,6 +227,7 @@ const LandingPage = () => {
 
       {/* KPI DASHBOARD HIGHLIGHTS (3 Cards) */}
       <section className="relative w-full py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-y border-text/10 bg-text/[0.02]">
+        <SnowCap size="bank" />
         <StringLights variant="subtle" />
         <div className="hidden md:flex items-start gap-5 absolute top-0 right-12 lg:right-20 z-20 pointer-events-none">
           <HangingOrnament color="green" size={20} lineHeight={26} delay="-1.5s" duration="7.5s" />
@@ -238,8 +243,9 @@ const LandingPage = () => {
               <p className="text-[11px] font-semibold text-primary uppercase tracking-[0.2em] mb-1">
                 TRUSTED BY FUTURE IT GRADUATES
               </p>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-outfit tracking-tight">
-                National Benchmarks & Platform Standards
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-outfit tracking-tight flex items-center gap-2.5 flex-wrap">
+                <span>National Benchmarks & Platform Standards</span>
+                <FestiveHolly size={22} />
               </h2>
             </div>
             <p className="text-xs font-normal text-text/50 uppercase tracking-wider">
@@ -248,10 +254,11 @@ const LandingPage = () => {
           </div>
 
           {/* 3 KPI Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 pt-2">
             
             {/* Card 1 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+              <SnowCap size="lg" variant={0} />
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-primary tracking-tight">15 / 15</span>
                 <div className="p-3 bg-primary/10 rounded-2xl text-primary group-hover:scale-110 transition-transform">
@@ -267,7 +274,8 @@ const LandingPage = () => {
             </div>
 
             {/* Card 2 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+              <SnowCap size="lg" variant={1} />
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-emerald-500 tracking-tight">860+</span>
                 <div className="p-3 bg-emerald-500/10 rounded-2xl text-emerald-500 group-hover:scale-110 transition-transform">
@@ -283,7 +291,8 @@ const LandingPage = () => {
             </div>
 
             {/* Card 3 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
+              <SnowCap size="lg" variant={2} />
               <div className="flex items-center justify-between">
                 <span className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit text-accent tracking-tight">100%</span>
                 <div className="p-3 bg-accent/10 rounded-2xl text-accent group-hover:scale-110 transition-transform">
@@ -307,8 +316,9 @@ const LandingPage = () => {
       <section id="courses" className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto space-y-10 sm:space-y-12">
         <div className="flex flex-col items-center text-center space-y-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">Full Curriculum</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight">
-            All 15 Exit Exam Courses
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight flex items-center justify-center gap-3 flex-wrap">
+            <span>All 15 Exit Exam Courses</span>
+            <FestiveHolly size={26} />
           </h2>
           <p className="text-sm sm:text-base text-text/60 font-normal max-w-2xl">
             Everything required by the Ethiopian Ministry of Education for IT exit examination, organized and ready to practice.
@@ -333,14 +343,15 @@ const LandingPage = () => {
         </div>
 
         {/* Courses Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {filteredCourses.map((course) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-6 gap-y-7 pt-2">
+          {filteredCourses.map((course, idx) => {
             const IconComp = course.icon;
             return (
               <div 
                 key={course.code} 
                 className="relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-card border border-text/10 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-lg space-y-3.5 group flex flex-col justify-between xmas-course-card"
               >
+                <SnowCap size="md" variant={idx % 3} />
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-semibold px-2.5 py-1 bg-primary/10 text-primary rounded-full uppercase tracking-wider">
@@ -395,18 +406,20 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
           
           <div className="space-y-3 text-center sm:text-left">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight">
-              Start your journey.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-outfit tracking-tight flex items-center justify-center sm:justify-start gap-3 flex-wrap">
+              <span>Start your journey.</span>
+              <FestiveHolly size={24} />
             </h2>
             <p className="text-sm sm:text-base text-text/60 font-normal max-w-2xl">
               Turn your preparation into high-scoring performance with focused practice and clear explanations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-8 pt-2">
             
             {/* Column 1 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between xmas-card-accent">
+              <SnowCap size="lg" variant={2} />
               <div className="space-y-5">
                 <div className="w-12 h-12 rounded-2xl bg-text/5 border border-text/10 flex items-center justify-center text-text">
                   <BookOpen size={24} />
@@ -425,7 +438,8 @@ const LandingPage = () => {
             </div>
 
             {/* Column 2 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between xmas-card-accent">
+              <SnowCap size="lg" variant={0} />
               <div className="space-y-5">
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                   <Brain size={24} />
@@ -444,7 +458,8 @@ const LandingPage = () => {
             </div>
 
             {/* Column 3 */}
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between">
+            <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between xmas-card-accent">
+              <SnowCap size="lg" variant={1} />
               <div className="space-y-5">
                 <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
                   <FlaskConical size={24} />
@@ -467,7 +482,8 @@ const LandingPage = () => {
       </section>
 
       {/* SECTION: The Architect (Aman Baye) - Clean GitHub Profile & Repo Links */}
-      <section className={`py-20 sm:py-28 px-4 sm:px-6 md:px-12 relative overflow-hidden transition-colors xmas-architect-section ${theme === 'dark' ? 'bg-slate-950 text-white' : 'bg-white text-slate-950'}`}>
+      <section className={`py-20 sm:py-28 px-4 sm:px-6 md:px-12 relative transition-colors xmas-architect-section ${theme === 'dark' ? 'bg-slate-950 text-white' : 'bg-white text-slate-950'}`}>
+        <SnowCap size="bank" />
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 sm:gap-16 relative z-10">
           
           {/* Creator Photo */}
@@ -546,7 +562,9 @@ const LandingPage = () => {
 
       {/* FINAL CALLOUT SECTION */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card p-6 sm:p-10 md:p-14 rounded-3xl border border-text/10 shadow-2xl xmas-card-accent">
+        <div className="relative">
+          <SnowCap size="lg" variant={0} />
+          <div className="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card p-6 sm:p-10 md:p-14 rounded-3xl border border-text/10 shadow-2xl xmas-card-accent">
           <div className="hidden sm:flex items-start gap-4 absolute top-0 left-10 z-10 pointer-events-none">
             <HangingOrnament color="red" size={19} lineHeight={22} delay="-1.1s" duration="7.4s" />
           </div>
@@ -578,7 +596,8 @@ const LandingPage = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-background p-6 sm:p-8 rounded-2xl border border-text/10 shadow-lg text-center space-y-5">
+          <div className="lg:col-span-5 relative bg-background p-6 sm:p-8 rounded-2xl border border-text/10 shadow-lg text-center space-y-5">
+            <SnowCap size="md" variant={2} />
             <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto">
               <Zap size={22} />
             </div>
@@ -603,10 +622,12 @@ const LandingPage = () => {
           </div>
 
         </div>
+        </div>
       </section>
 
       {/* Footer */}
       <footer className="relative py-12 sm:py-16 border-t border-text/10 bg-background text-center px-4 sm:px-6">
+        <SnowCap size="bank" />
         <div className="hidden sm:flex items-start gap-4 absolute top-0 left-12 md:left-24 z-10 pointer-events-none">
           <HangingOrnament color="gold" size={18} lineHeight={26} delay="-1.8s" duration="7.2s" />
           <HangingOrnament color="red" size={15} lineHeight={16} delay="-3.5s" duration="8.1s" />

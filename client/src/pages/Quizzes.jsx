@@ -8,6 +8,7 @@ import {
   BarChart2, Filter
 } from 'lucide-react';
 import { CourseAccordionSkeleton, QuizCardSkeleton } from '../components/Skeleton';
+import SnowCap from '../components/christmas/SnowCap';
 
 const Quizzes = () => {
   const { user } = useContext(AuthContext);
@@ -230,7 +231,7 @@ const Quizzes = () => {
           <p className="text-text/60 text-lg">No courses available yet.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-6 pt-1">
           {courses.map((course, idx) => {
             const isExpanded = expandedCourse === course.id;
             const rawQuizzes = quizzesByCourse[course.id] || [];
@@ -257,12 +258,16 @@ const Quizzes = () => {
               <div
                 key={course.id}
                 ref={el => (courseRefs.current[course.id] = el)}
-                className={`scroll-mt-4 rounded-2xl overflow-hidden border transition-all duration-300 ${
-                  isExpanded
-                    ? 'border-primary/50 dark:border-primary/50 shadow-xl ring-2 ring-primary/20 -translate-y-0.5'
-                    : 'border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700'
-                }`}
+                className="scroll-mt-4 relative"
               >
+                <SnowCap size="md" variant={idx % 3} />
+                <div
+                  className={`rounded-2xl overflow-hidden border transition-all duration-300 ${
+                    isExpanded
+                      ? 'border-primary/50 dark:border-primary/50 shadow-xl ring-2 ring-primary/20 -translate-y-0.5'
+                      : 'border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700'
+                  }`}
+                >
                 {/* Accordion Course Header */}
                 <div
                   onClick={() => toggleCourse(course.id)}
@@ -483,6 +488,7 @@ const Quizzes = () => {
                     )}
                   </div>
                 )}
+                </div>
               </div>
             );
           })}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api, { API_BASE_URL } from '../api/axios';
 import ProgressBar from './ProgressBar';
+import SnowCap from './christmas/SnowCap';
 import { BookOpen, CheckCircle2, Clock, Star, ArrowRight, Play, Download, Loader2 } from 'lucide-react';
 
 const courseGradients = [
@@ -95,13 +96,23 @@ const CourseCard = ({ course, index, isRecommended, onClick }) => {
   return (
     <div
       onClick={onClick}
-      style={status.borderStyle}
-      onMouseEnter={(e) => e.currentTarget.style.boxShadow = status.hoverShadow}
-      onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
       role='button' tabIndex={0}
       onKeyDown={(e) => e.key === 'Enter' && onClick?.()}
-      className={`relative bg-card ${status.bgTint} rounded-2xl p-5 flex flex-col text-left hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden cursor-pointer xmas-course-card ${isRecommended ? 'ring-2 ring-amber-400/50 ring-offset-2 ring-offset-background' : ''}`}
+      className={`relative hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer rounded-2xl ${isRecommended ? 'ring-2 ring-amber-400/50 ring-offset-2 ring-offset-background' : ''}`}
+      onMouseEnter={(e) => {
+        const inner = e.currentTarget.querySelector('.xmas-course-inner');
+        if (inner) inner.style.boxShadow = status.hoverShadow;
+      }}
+      onMouseLeave={(e) => {
+        const inner = e.currentTarget.querySelector('.xmas-course-inner');
+        if (inner) inner.style.boxShadow = 'none';
+      }}
     >
+      <SnowCap size="md" variant={index % 3} />
+      <div
+        style={status.borderStyle}
+        className={`xmas-course-inner relative bg-card ${status.bgTint} rounded-2xl p-5 flex flex-col text-left transition-all duration-300 overflow-hidden h-full xmas-course-card`}
+      >
       <div className={`absolute inset-0 bg-gradient-to-br ${theme.card} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
       {isRecommended && !showCheck && (
@@ -160,6 +171,7 @@ const CourseCard = ({ course, index, isRecommended, onClick }) => {
         >
           {dlDone ? (<><CheckCircle2 size={12} /><span>Done!</span></>) : downloading ? (<><Loader2 size={12} className='animate-spin flex-shrink-0' /><span className='whitespace-nowrap'>{dlStatus}</span></>) : (<><Download size={12} /><span>ZIP</span></>)}
         </button>
+      </div>
       </div>
     </div>
   );

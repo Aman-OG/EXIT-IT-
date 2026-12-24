@@ -114,6 +114,46 @@ export const FestiveSnowflake = ({ size = 12, className = '' }) => {
 };
 
 /**
+ * Tiny tasteful Christmas holly sprig (2 muted evergreen leaves + 3 crimson berries).
+ * Pairs cleanly with section headings alongside snow caps.
+ */
+export const FestiveHolly = ({ size = 18, className = '' }) => {
+  if (!CHRISTMAS_THEME_ENABLED) return null;
+
+  return (
+    <svg
+      width={size}
+      height={Math.round(size * 0.75)}
+      viewBox="0 0 28 21"
+      fill="none"
+      className={`pointer-events-none select-none flex-shrink-0 ${className}`}
+      aria-hidden="true"
+    >
+      {/* Left holly leaf */}
+      <path
+        d="M14 11C10 6 4 5 2 9C4.5 11 4 13.5 3 15.5C6.5 15 10 15.5 14 11Z"
+        fill="#2e7a55"
+      />
+      {/* Right holly leaf */}
+      <path
+        d="M14 11C18 6 24 5 26 9C23.5 11 24 13.5 25 15.5C21.5 15 18 15.5 14 11Z"
+        fill="#388f66"
+      />
+      {/* Subtle leaf midrib veins */}
+      <path d="M13 11L5.5 10.5" stroke="#1e5339" strokeWidth="0.9" strokeLinecap="round" opacity="0.65" />
+      <path d="M15 11L22.5 10.5" stroke="#1e5339" strokeWidth="0.9" strokeLinecap="round" opacity="0.65" />
+      {/* Three muted crimson berries */}
+      <circle cx="14" cy="9.2" r="2.2" fill="#c94a52" />
+      <circle cx="11.8" cy="12.4" r="2.0" fill="#b33840" />
+      <circle cx="16.2" cy="12.4" r="2.0" fill="#be3f48" />
+      {/* Tiny warm berry highlights */}
+      <circle cx="13.4" cy="8.5" r="0.6" fill="#ffd9dc" opacity="0.8" />
+      <circle cx="15.7" cy="11.8" r="0.55" fill="#ffd9dc" opacity="0.7" />
+    </svg>
+  );
+};
+
+/**
  * Wrapper that pairs the existing ExitItLogo with an optional tiny Santa hat overlay.
  * Leaves the underlying ExitItLogo component completely untouched.
  */
