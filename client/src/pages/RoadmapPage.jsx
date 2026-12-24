@@ -318,7 +318,7 @@ const RoadmapPage = () => {
               <button onClick={() => setActiveFilter('all')} className="text-xs text-primary font-bold mt-2 hover:underline">Show all courses</button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-7 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-9 pt-3">
               {filteredCourses.map((course, idx) => (
                 <div key={course.course_id} className="flex flex-col">
                   <CourseCard

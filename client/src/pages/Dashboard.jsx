@@ -133,7 +133,7 @@ const Dashboard = () => {
 
         {/* Countdown Card Component */}
         <div className="relative w-full md:w-auto mt-2 md:mt-0">
-          <SnowCap size="md" variant={1} />
+          <SnowCap size="lg" variant={1} />
           <div className="bg-primary text-primary-foreground rounded-2xl p-4 flex items-center space-x-4 shadow-md w-full md:w-auto relative overflow-hidden group xmas-countdown-card">
             <div className="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors pointer-events-none" />
             <div className="absolute -top-1 right-3 opacity-85 pointer-events-none">
@@ -185,7 +185,7 @@ const Dashboard = () => {
           {[1, 2, 3].map(i => <StatSkeleton key={i} />)}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-7 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-9 pt-1">
           {stats.map((stat, i) => (
             <StatCard
               key={i}

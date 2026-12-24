@@ -254,7 +254,7 @@ const LandingPage = () => {
           </div>
 
           {/* 3 KPI Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 sm:gap-x-7 gap-y-10 pt-2">
             
             {/* Card 1 */}
             <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-5 group xmas-card-accent">
@@ -343,7 +343,7 @@ const LandingPage = () => {
         </div>
 
         {/* Courses Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-6 gap-y-7 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-6 gap-y-9 pt-2">
           {filteredCourses.map((course, idx) => {
             const IconComp = course.icon;
             return (
@@ -351,7 +351,7 @@ const LandingPage = () => {
                 key={course.code} 
                 className="relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-card border border-text/10 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-lg space-y-3.5 group flex flex-col justify-between xmas-course-card"
               >
-                <SnowCap size="md" variant={idx % 3} />
+                <SnowCap size="md" variant={idx % 4} />
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-semibold px-2.5 py-1 bg-primary/10 text-primary rounded-full uppercase tracking-wider">
@@ -415,7 +415,7 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-8 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-10 pt-2">
             
             {/* Column 1 */}
             <div className="relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-text/10 space-y-5 hover:border-text/30 transition-all duration-300 shadow-sm flex flex-col justify-between xmas-card-accent">

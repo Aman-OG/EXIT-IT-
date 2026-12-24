@@ -108,7 +108,7 @@ const CourseCard = ({ course, index, isRecommended, onClick }) => {
         if (inner) inner.style.boxShadow = 'none';
       }}
     >
-      <SnowCap size="md" variant={index % 3} />
+      <SnowCap size="md" variant={index % 4} />
       <div
         style={status.borderStyle}
         className={`xmas-course-inner relative bg-card ${status.bgTint} rounded-2xl p-5 flex flex-col text-left transition-all duration-300 overflow-hidden h-full xmas-course-card`}

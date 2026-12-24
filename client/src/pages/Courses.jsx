@@ -403,7 +403,7 @@ const Courses = () => {
           {user?.role === 'admin' && <p className="text-text/40 text-sm mt-2">Add courses via the database to get started.</p>}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 pt-1">
+        <div className="grid grid-cols-1 gap-8 pt-2">
           {courses.map((course, idx) => {
             const isExpanded = expandedCourse === course.id;
             return (

@@ -231,7 +231,7 @@ const Quizzes = () => {
           <p className="text-text/60 text-lg">No courses available yet.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 pt-1">
+        <div className="grid grid-cols-1 gap-8 pt-2">
           {courses.map((course, idx) => {
             const isExpanded = expandedCourse === course.id;
             const rawQuizzes = quizzesByCourse[course.id] || [];
