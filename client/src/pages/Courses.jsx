@@ -412,7 +412,7 @@ const Courses = () => {
                 ref={el => courseRefs.current[course.id] = el}
                 className="scroll-mt-4 relative"
               >
-                <SnowCap size="md" variant={idx % 3} />
+                <SnowCap size="md" variant={idx % 3} wide />
                 <div
                   className={`rounded-2xl overflow-hidden border transition-all duration-300 relative xmas-course-card ${
                     isExpanded

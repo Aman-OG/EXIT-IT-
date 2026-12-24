@@ -22,7 +22,7 @@ const DailyGoalWidget = () => {
 
   return (
     <div className="relative bg-card border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 flex items-center space-x-5 shadow-sm xmas-card-accent">
-      <SnowCap size="md" variant={0} />
+      <SnowCap size="md" variant={0} wide />
       <div className="relative w-14 h-14 shrink-0">
         <svg className="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
           <circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" strokeWidth="5" className="text-neutral-100 dark:text-neutral-800" />
@@ -204,7 +204,7 @@ const Dashboard = () => {
         <ResumeSkeleton />
       ) : lastMaterial ? (
         <div className="relative pt-1">
-          <SnowCap size="lg" variant={2} className="!-top-1.5" />
+          <SnowCap size="lg" variant={2} wide className="!-top-2.5" />
           <div className="bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col items-center justify-center p-14 text-center min-h-[350px] shadow-sm relative overflow-hidden group xmas-card-accent">
             <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-5 z-10 shadow-sm transition-transform group-hover:-translate-y-1">

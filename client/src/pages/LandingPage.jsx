@@ -563,7 +563,7 @@ const LandingPage = () => {
       {/* FINAL CALLOUT SECTION */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
         <div className="relative">
-          <SnowCap size="lg" variant={0} />
+          <SnowCap size="lg" variant={0} wide />
           <div className="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card p-6 sm:p-10 md:p-14 rounded-3xl border border-text/10 shadow-2xl xmas-card-accent">
           <div className="hidden sm:flex items-start gap-4 absolute top-0 left-10 z-10 pointer-events-none">
             <HangingOrnament color="red" size={19} lineHeight={22} delay="-1.1s" duration="7.4s" />

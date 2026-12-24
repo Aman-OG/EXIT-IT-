@@ -118,7 +118,7 @@ const RoadmapPage = () => {
 
       {/* Overall Progress — Enhanced Visual */}
       <div className="relative">
-        <SnowCap size="lg" variant={0} />
+        <SnowCap size="lg" variant={0} wide />
         <div className="relative bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-sm">
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/3 via-transparent to-accent/3" />
@@ -223,7 +223,7 @@ const RoadmapPage = () => {
       {/* Recommended Course — Actionable */}
       {recommendedCourse && (
         <div className="relative">
-          <SnowCap size="md" variant={2} />
+          <SnowCap size="md" variant={2} wide />
           <div className="relative bg-gradient-to-r from-amber-500/5 via-amber-500/8 to-amber-500/5 border border-amber-400/20 rounded-2xl p-5 md:p-6 overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-r from-amber-500/0 via-amber-500/5 to-amber-500/0 group-hover:from-amber-500/5 group-hover:via-amber-500/10 group-hover:to-amber-500/5 transition-all duration-500" />
           

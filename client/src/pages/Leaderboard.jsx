@@ -344,7 +344,7 @@ const Leaderboard = () => {
                 : 'bg-card border-neutral-200 dark:border-neutral-800 hover:border-primary/40 hover:-translate-y-1 hover:shadow-2xl dark:shadow-none'
               }`}
             >
-                <SnowCap size="sm" variant={i % 3} />
+                <SnowCap size="sm" variant={i % 3} wide />
                 <div className="flex items-center space-x-6 md:space-x-10">
                     <div className="w-10 text-center">
                         <span className={`text-xl font-black ${((u.id === authUser?.id && authUser?.id) || u.is_self_incognito) ? 'text-primary' : 'text-text/20'}`}>#{u.rank}</span>

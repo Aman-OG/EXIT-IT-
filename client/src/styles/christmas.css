@@ -454,16 +454,18 @@ html.theme-dark .xmas-architect-section {
 /* ── Plush Snow Caps & Section Snowbanks ── */
 :root {
   --xmas-snow-top: #ffffff;
-  --xmas-snow-mid: #f1f5f9;
-  --xmas-snow-shade: #d2deec;
-  --xmas-snow-edge: rgba(148, 163, 184, 0.42);
+  --xmas-snow-mid: #f1f5fa;
+  --xmas-snow-shade: #cad8e8;
+  --xmas-snow-deep: #94abc4;
+  --xmas-snow-edge: rgba(148, 163, 184, 0.48);
 }
 
 html.theme-dark[data-xmas="true"],
 html.theme-dark body.xmas-theme {
   --xmas-snow-top: #ffffff;
-  --xmas-snow-mid: #eef4fb;
-  --xmas-snow-shade: #c7d6e8;
+  --xmas-snow-mid: #edf3fa;
+  --xmas-snow-shade: #c2d3e6;
+  --xmas-snow-deep: #8fa9c7;
   --xmas-snow-edge: transparent;
 }
 
@@ -472,6 +474,7 @@ html.theme-eye body.xmas-theme {
   --xmas-snow-top: #f7eedc;
   --xmas-snow-mid: #e6dac4;
   --xmas-snow-shade: #c7b99f;
+  --xmas-snow-deep: #9f8f73;
   --xmas-snow-edge: transparent;
 }
 
@@ -480,40 +483,42 @@ html.theme-study body.xmas-theme {
   --xmas-snow-top: #fffdf8;
   --xmas-snow-mid: #f2ebe0;
   --xmas-snow-shade: #ddd2be;
+  --xmas-snow-deep: #b8a88e;
   --xmas-snow-edge: rgba(139, 115, 76, 0.25);
 }
 
 .xmas-snowcap {
   position: absolute;
-  left: -3px;
-  right: -3px;
+  left: -4px;
+  right: -4px;
+  display: flex;
+  align-items: flex-start;
   z-index: 15;
   line-height: 0;
-  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
 }
 
 html.theme-dark .xmas-snowcap,
 html.theme-eye .xmas-snowcap {
-  filter: drop-shadow(0 2px 6px rgba(190, 215, 240, 0.22));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.32));
 }
 
 .xmas-snowcap-lg {
-  top: -10px;
+  top: -14px;
 }
 
 .xmas-snowcap-md {
-  top: -8px;
+  top: -11px;
 }
 
 .xmas-snowcap-sm {
-  top: -5px;
-  left: -2px;
-  right: -2px;
+  top: -8px;
+  left: -3px;
+  right: -3px;
 }
 
-.xmas-snowcap-svg {
+.xmas-snowcap-part {
   display: block;
-  width: 100%;
 }
 
 /* Repeating full-width snow horizon bank along horizontal section borders */
@@ -521,16 +526,16 @@ html.theme-eye .xmas-snowcap {
   position: absolute;
   left: 0;
   right: 0;
-  top: -14px;
-  height: 20px;
+  top: -20px;
+  height: 32px;
   z-index: 12;
   overflow: hidden;
   line-height: 0;
-  filter: drop-shadow(0 -1px 4px rgba(255, 255, 255, 0.14));
+  filter: drop-shadow(0 -2px 5px rgba(255, 255, 255, 0.16));
 }
 
 html:not(.theme-dark):not(.theme-eye) .xmas-snowbank {
-  filter: drop-shadow(0 -1px 3px rgba(148, 163, 184, 0.25));
+  filter: drop-shadow(0 -1px 4px rgba(148, 163, 184, 0.28));
 }
 
 .xmas-snowbank-svg {
