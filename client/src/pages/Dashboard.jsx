@@ -5,8 +5,7 @@ import api from '../api/axios';
 import { BookOpen, Target, Flame, Clock, ChevronRight, AlertTriangle, Zap, Brain } from 'lucide-react';
 import { StatSkeleton, ResumeSkeleton } from '../components/Skeleton';
 import { StatCard, EmptyState } from '../components/Card';
-import { FestiveStar, FestiveHolly, HangingOrnament } from '../components/christmas/FestiveOrnament';
-import SnowCap from '../components/christmas/SnowCap';
+import { FestiveStar, HangingOrnament } from '../components/christmas/FestiveOrnament';
 
 const DailyGoalWidget = () => {
   const navigate = useNavigate();
@@ -21,8 +20,7 @@ const DailyGoalWidget = () => {
   const pct = Math.min(100, Math.round((data.totalMinutes / data.goalMinutes) * 100));
 
   return (
-    <div className="relative bg-card border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 flex items-center space-x-5 shadow-sm xmas-card-accent">
-      <SnowCap size="md" variant={0} wide />
+    <div className="bg-card border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 flex items-center space-x-5 shadow-sm xmas-card-accent">
       <div className="relative w-14 h-14 shrink-0">
         <svg className="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
           <circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" strokeWidth="5" className="text-neutral-100 dark:text-neutral-800" />
@@ -132,26 +130,23 @@ const Dashboard = () => {
         </div>
 
         {/* Countdown Card Component */}
-        <div className="relative w-full md:w-auto mt-2 md:mt-0">
-          <SnowCap size="lg" variant={1} />
-          <div className="bg-primary text-primary-foreground rounded-2xl p-4 flex items-center space-x-4 shadow-md w-full md:w-auto relative overflow-hidden group xmas-countdown-card">
-            <div className="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors pointer-events-none" />
-            <div className="absolute -top-1 right-3 opacity-85 pointer-events-none">
-              <HangingOrnament color="gold" size={18} lineHeight={10} />
-            </div>
-            <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm z-10 border border-white/10">
-              <Clock size={28} className="xmas-gold-text" />
-            </div>
-            <div className="z-10 pr-6">
-              <p className="text-white/80 text-sm font-semibold tracking-wide uppercase">Time until Exam</p>
-              <div className="flex items-baseline space-x-2">
-                <p className="text-3xl font-extrabold tracking-tight text-white">
-                  {timeLeft.days} <span className="text-lg font-medium opacity-90">Days</span>
-                </p>
-                <p className="text-lg font-bold tracking-tight opacity-90 border-l border-white/20 pl-2 ml-1 text-white/95">
-                  {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
-                </p>
-              </div>
+        <div className="bg-primary text-primary-foreground rounded-2xl p-4 flex items-center space-x-4 shadow-md w-full md:w-auto relative overflow-hidden group xmas-countdown-card">
+          <div className="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors pointer-events-none" />
+          <div className="absolute -top-1 right-3 opacity-85 pointer-events-none">
+            <HangingOrnament color="gold" size={18} lineHeight={10} />
+          </div>
+          <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm z-10 border border-white/10">
+            <Clock size={28} className="xmas-gold-text" />
+          </div>
+          <div className="z-10 pr-6">
+            <p className="text-white/80 text-sm font-semibold tracking-wide uppercase">Time until Exam</p>
+            <div className="flex items-baseline space-x-2">
+              <p className="text-3xl font-extrabold tracking-tight text-white">
+                {timeLeft.days} <span className="text-lg font-medium opacity-90">Days</span>
+              </p>
+              <p className="text-lg font-bold tracking-tight opacity-90 border-l border-white/20 pl-2 ml-1 text-white/95">
+                {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
+              </p>
             </div>
           </div>
         </div>
@@ -185,7 +180,7 @@ const Dashboard = () => {
           {[1, 2, 3].map(i => <StatSkeleton key={i} />)}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-9 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {stats.map((stat, i) => (
             <StatCard
               key={i}
@@ -193,7 +188,6 @@ const Dashboard = () => {
               label={stat.label}
               value={stat.value}
               colorClass={stat.colorClass}
-              snowVariant={i}
             />
           ))}
         </div>
@@ -203,36 +197,30 @@ const Dashboard = () => {
       {loading ? (
         <ResumeSkeleton />
       ) : lastMaterial ? (
-        <div className="relative pt-1">
-          <SnowCap size="lg" variant={2} wide className="!-top-2.5" />
-          <div className="bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col items-center justify-center p-14 text-center min-h-[350px] shadow-sm relative overflow-hidden group xmas-card-accent">
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-5 z-10 shadow-sm transition-transform group-hover:-translate-y-1">
-              <BookOpen size={36} strokeWidth={2} />
-            </div>
-            <h3 className="text-2xl font-bold mb-3 z-10 flex items-center justify-center gap-2">
-              <span>Resume Studying</span>
-              <FestiveHolly size={20} />
-            </h3>
-            <p className="text-text/70 max-w-md mb-6 z-10 text-lg">
-              You left off at <strong className="text-primary">{lastMaterial.course_title}: {lastMaterial.material_title}</strong>. Ready to conquer this topic?
-            </p>
-            <button onClick={() => navigate(`/study/${lastMaterial.material_id}`)} className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3.5 rounded-xl font-bold transition-all hover:-translate-y-0.5 shadow-md hover:shadow-lg flex items-center space-x-2 z-10 xmas-btn-warm">
-              <span>Continue Reading</span>
-              <ChevronRight size={18} strokeWidth={3} />
-            </button>
-            {lastMaterial.percentage > 0 && lastMaterial.percentage < 100 && (
-              <div className="mt-4 w-64 max-w-full">
-                <div className="flex justify-between text-xs font-bold text-text/50 mb-1">
-                  <span>Progress</span>
-                  <span>{lastMaterial.percentage}%</span>
-                </div>
-                <div className="w-full h-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-primary" style={{ width: `${lastMaterial.percentage}%` }} />
-                </div>
-              </div>
-            )}
+        <div className="bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col items-center justify-center p-14 text-center min-h-[350px] shadow-sm relative overflow-hidden group xmas-card-accent">
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-5 z-10 shadow-sm transition-transform group-hover:-translate-y-1">
+            <BookOpen size={36} strokeWidth={2} />
           </div>
+          <h3 className="text-2xl font-bold mb-3 z-10">Resume Studying</h3>
+          <p className="text-text/70 max-w-md mb-6 z-10 text-lg">
+            You left off at <strong className="text-primary">{lastMaterial.course_title}: {lastMaterial.material_title}</strong>. Ready to conquer this topic?
+          </p>
+          <button onClick={() => navigate(`/study/${lastMaterial.material_id}`)} className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3.5 rounded-xl font-bold transition-all hover:-translate-y-0.5 shadow-md hover:shadow-lg flex items-center space-x-2 z-10 xmas-btn-warm">
+            <span>Continue Reading</span>
+            <ChevronRight size={18} strokeWidth={3} />
+          </button>
+          {lastMaterial.percentage > 0 && lastMaterial.percentage < 100 && (
+            <div className="mt-4 w-64 max-w-full">
+              <div className="flex justify-between text-xs font-bold text-text/50 mb-1">
+                <span>Progress</span>
+                <span>{lastMaterial.percentage}%</span>
+              </div>
+              <div className="w-full h-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
+                <div className="h-full bg-primary" style={{ width: `${lastMaterial.percentage}%` }} />
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <EmptyState

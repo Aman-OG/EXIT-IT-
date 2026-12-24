@@ -5,8 +5,6 @@ import CourseCard from '../components/CourseCard';
 import ProgressBar from '../components/ProgressBar';
 import { Target, Star, BookOpen, TrendingUp, Loader2, Filter, ArrowRight, Award, CheckCircle2, Clock, Zap } from 'lucide-react';
 import { RoadmapSkeleton } from '../components/Skeleton';
-import SnowCap from '../components/christmas/SnowCap';
-import { FestiveHolly } from '../components/christmas/FestiveOrnament';
 
 const FILTERS = [
   { key: 'all', label: 'All Courses' },
@@ -117,9 +115,7 @@ const RoadmapPage = () => {
       </div>
 
       {/* Overall Progress — Enhanced Visual */}
-      <div className="relative">
-        <SnowCap size="lg" variant={0} wide />
-        <div className="relative bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-sm">
+      <div className="relative bg-card rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-sm">
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/3 via-transparent to-accent/3" />
         
@@ -217,14 +213,11 @@ const RoadmapPage = () => {
             </div>
           </div>
         </div>
-        </div>
       </div>
 
       {/* Recommended Course — Actionable */}
       {recommendedCourse && (
-        <div className="relative">
-          <SnowCap size="md" variant={2} wide />
-          <div className="relative bg-gradient-to-r from-amber-500/5 via-amber-500/8 to-amber-500/5 border border-amber-400/20 rounded-2xl p-5 md:p-6 overflow-hidden group">
+        <div className="relative bg-gradient-to-r from-amber-500/5 via-amber-500/8 to-amber-500/5 border border-amber-400/20 rounded-2xl p-5 md:p-6 overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-r from-amber-500/0 via-amber-500/5 to-amber-500/0 group-hover:from-amber-500/5 group-hover:via-amber-500/10 group-hover:to-amber-500/5 transition-all duration-500" />
           
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -260,7 +253,6 @@ const RoadmapPage = () => {
               )}
             </button>
           </div>
-          </div>
         </div>
       )}
 
@@ -278,7 +270,6 @@ const RoadmapPage = () => {
               <BookOpen size={20} className="text-primary" />
               <span>All Courses</span>
               <span className="text-text/30 font-medium text-sm ml-1">({courses.length})</span>
-              <FestiveHolly size={18} />
             </h2>
             
             {/* Filter pills */}
@@ -318,7 +309,7 @@ const RoadmapPage = () => {
               <button onClick={() => setActiveFilter('all')} className="text-xs text-primary font-bold mt-2 hover:underline">Show all courses</button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-9 pt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {filteredCourses.map((course, idx) => (
                 <div key={course.course_id} className="flex flex-col">
                   <CourseCard

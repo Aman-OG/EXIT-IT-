@@ -9,7 +9,6 @@ import api, { SERVER_URL, API_BASE_URL } from '../api/axios';import {
 import { CourseAccordionSkeleton, MaterialCardSkeleton } from '../components/Skeleton';
 import VideoPanel from '../components/VideoPanel';
 import { FestiveSnowflake } from '../components/christmas/FestiveOrnament';
-import SnowCap from '../components/christmas/SnowCap';
 
 const YoutubeIcon = ({ size = 16, className = "" }) => (
   <svg 
@@ -403,23 +402,19 @@ const Courses = () => {
           {user?.role === 'admin' && <p className="text-text/40 text-sm mt-2">Add courses via the database to get started.</p>}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-8 pt-2">
+        <div className="grid grid-cols-1 gap-4">
           {courses.map((course, idx) => {
             const isExpanded = expandedCourse === course.id;
             return (
-              <div
-                key={course.id}
+              <div 
+                key={course.id} 
                 ref={el => courseRefs.current[course.id] = el}
-                className="scroll-mt-4 relative"
+                className={`scroll-mt-4 rounded-2xl overflow-hidden border transition-all duration-300 relative xmas-course-card ${
+                  isExpanded
+                    ? 'border-primary/50 dark:border-primary/50 shadow-xl ring-2 ring-primary/20 -translate-y-0.5'
+                    : 'border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700'
+                }`}
               >
-                <SnowCap size="md" variant={idx % 3} wide />
-                <div
-                  className={`rounded-2xl overflow-hidden border transition-all duration-300 relative xmas-course-card ${
-                    isExpanded
-                      ? 'border-primary/50 dark:border-primary/50 shadow-xl ring-2 ring-primary/20 -translate-y-0.5'
-                      : 'border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700'
-                  }`}
-                >
                 {/* Course Header */}
                 <div
                   onClick={() => toggleCourse(course.id)}
@@ -666,7 +661,6 @@ const Courses = () => {
 
                 </div>
               )}
-              </div>
             </div>
           );
         })}
